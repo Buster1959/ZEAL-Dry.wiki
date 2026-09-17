@@ -44,6 +44,11 @@ Raise test humidity to 90% and watch **Drying required**, **Controller state** a
 
 A restored dummy zone may first observe a rest period. A live zone always waits a fresh minimum rest period after startup/reload. An AC already in Dry mode at live-zone startup is stopped first.
 
+Before changing the Preferred/Maximum/Critical RH or the dew-point safety
+margin in **Configure**, see the
+[risk map and how to choose your risk tolerance](Moisture-Demand-and-Protection#reading-the-risk-map)
+in Moisture Demand and Protection.
+
 ## Updating an existing installation
 
 Back up the current integration before updating. Replace its files through HACS or manual installation and restart Home Assistant. Existing monitoring and dummy zones retain their mode. Use a separate new zone to opt into live climate control; the profile selector does not convert a dummy zone into a live one.
