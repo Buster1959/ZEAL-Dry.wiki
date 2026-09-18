@@ -1,8 +1,20 @@
 # Instructions for Use
 
-## Open your zone
+## Open ZEAL-Dry
 
-Open **Settings → Devices & services → ZEAL-Dry**, then its zone device. Entity names include the zone name; exact entity IDs depend on Home Assistant naming and any changes you make.
+Open **ZEAL-Dry** from the Home Assistant sidebar. If the link is hidden, open
+**Settings → Devices & services → ZEAL-Dry → Configure** and enable **Show
+ZEAL-Dry in the Home Assistant sidebar**. The panel remains available directly
+at `/zeal-dry`.
+
+## Overview
+
+Overview presents every zone in one combined status page. The summary reports
+the number of zones that are drying, monitoring or in fault. Each zone card
+shows its risk, demand, readings and controller state; expand **Zone details**
+for equipment and timing information.
+
+![ZEAL-Dry three-zone Overview](images/zeal-dry-three-zone-overview-desktop.png)
 
 ## Read the status first
 
@@ -23,11 +35,34 @@ In live mode the target may be unknown when no temperature was requested or the 
 
 ## Choose an operating profile
 
+Open **Overrides** to see every zone together. Choose a profile on the zone you
+want to change; the other zones are not affected.
+
+![ZEAL-Dry three-zone Overrides](images/zeal-dry-three-zone-overrides-desktop.png)
+
 - **property_protection** — enables the deterministic moisture policy, within the selected control mode.
 - **occupied** — currently uses the same thresholds and protections as property protection.
 - **off** — stops an owned drying run and inhibits new starts. Monitoring continues.
 
 An active profile in monitoring-only mode still cannot command equipment. Use **off**, rather than the test switch, when you want automatic control to remain stopped.
+
+## Add or edit zones
+
+Administrators can manage zones from **Setup**:
+
+1. Select an existing zone or choose **Add zone**.
+2. Choose its indoor temperature and humidity sensors.
+3. Optionally choose a weather entity for outdoor comparison.
+4. Select one or more Dry-capable ACUs. An ACU already owned by another zone is
+   unavailable.
+5. Choose the Drying response and review the moisture and temperature settings.
+6. Select **Save setup**.
+
+Removing a zone requires confirmation and safely stops equipment it owns. The
+final configuration entry can still be removed from Home Assistant's Devices &
+services page as a recovery route.
+
+![ZEAL-Dry multi-zone Setup](images/zeal-dry-multi-zone-setup-desktop.png)
 
 ## Adjust moisture settings
 
@@ -53,7 +88,7 @@ If the AC supports Dry and Off but no adjustable target temperature, ZEAL-Dry re
 
 ## Configure timing and limits
 
-Open the integration's **Configure** action for less frequently changed options.
+Open **Setup** and select the zone for less frequently changed options.
 
 | Option | Default | Allowed range |
 | --- | --- | --- |

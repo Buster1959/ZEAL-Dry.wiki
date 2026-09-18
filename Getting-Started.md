@@ -32,15 +32,23 @@ For manual installation, copy `custom_components/zeal_dry` from the repository i
 3. Give the zone a unique name, such as **ZEAL-Dry Test**.
 4. Choose a control mode.
 5. For monitoring/live mode, select the indoor temperature and humidity sensors. For live mode, also select the AC. For dummy mode, confirm creation of the test bench.
-6. Open the zone's device to see its sensors and controls.
+6. Open **ZEAL-Dry** from the Home Assistant sidebar.
 
-ZEAL-Dry 0.2.0 uses standard Home Assistant entities. It does not yet have a dedicated sidebar panel or weekly scheduler.
+The first integration entry creates the panel. After that, administrators can
+use **Setup → Add zone** to create additional zones without leaving ZEAL-Dry.
+Each ACU can belong to only one zone.
+
+![ZEAL-Dry multi-zone Setup](images/zeal-dry-multi-zone-setup-desktop.png)
 
 ## First setup
 
 Start with **Test / Dummy ACU**. It creates adjustable **Test temperature** and **Test humidity** controls, initially 18 °C and 55% RH, plus an internal **Dummy ACU** switch.
 
 Raise test humidity to 90% and watch **Drying required**, **Controller state** and **Decision reason**. An active profile permits the dummy to start, subject to protection timers. Select operating profile **off** to stop it immediately.
+
+Use **Overview** to see every zone together, **Overrides** to change each zone's
+profile independently, and **Setup** to add, edit or remove zones. Home Assistant
+entities remain available for dashboards and automations.
 
 A restored dummy zone may first observe a rest period. A live zone always waits a fresh minimum rest period after startup/reload. An AC already in Dry mode at live-zone startup is stopped first.
 

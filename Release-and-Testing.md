@@ -2,9 +2,16 @@
 
 ## Current status
 
-The current repository build is **0.2.0**, the controlled HVAC prototype covering Blocks 6–7. It includes restart protection, a climate adapter, saved settings and standard Home Assistant entities. It is not a completed 1.0 production release.
+The current repository build is **0.3.9**, the controlled HVAC prototype covering
+Blocks 6–7 and the dedicated multi-zone panel. It includes restart protection,
+multi-ACU climate control, saved settings, Home Assistant entities, unified
+Overview and Overrides pages, and in-panel zone management. It is not a
+completed 1.0 production release.
 
-The code/readability revision passed **68 automated tests** using Python 3.14 and Home Assistant 2026.9.2. Tests cover calculations, state transitions, request de-duplication, faults, restart protection, settings restoration and Home Assistant number/select services. This is software validation, not proof of operation on your AC.
+Automated tests cover calculations, state transitions, request de-duplication,
+faults, restart protection, settings restoration, multi-zone panel operations
+and Home Assistant services. This is software validation, not proof of
+operation on your AC.
 
 ## First-run checklist
 
@@ -39,7 +46,8 @@ Record your AC model/integration, versions, readings and observed results. Keep 
 
 ## What is not included yet
 
-Cycle performance/energy recording, learning, weather/tariff optimization, a dedicated panel and coordinated ZEAL-Heat control remain future work. See [Roadmap](https://github.com/Buster1959/ZEAL-Dry/wiki/Roadmap).
+Cycle performance/energy recording, learning, tariff optimization and
+coordinated ZEAL-Heat control remain future work.
 
 The repository retains the [technical acceptance record](https://github.com/Buster1959/ZEAL-Dry/blob/main/docs/BLOCKS_6_7_TESTING.md) and [automated tests](https://github.com/Buster1959/ZEAL-Dry/tree/main/tests).
 

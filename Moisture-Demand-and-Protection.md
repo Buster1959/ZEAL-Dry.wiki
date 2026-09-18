@@ -10,18 +10,18 @@ once:
 
 - **Coloured bands and dashed horizontal lines** are the RH thresholds —
   Preferred, Maximum and Critical. These are your settings: open
-  **Settings → Devices & services → ZEAL-Dry → Configure** to change them
+  **ZEAL-Dry → Setup** to change them
   (allowed ranges: Preferred 40–75%, Maximum 45–85%, Critical 55–95%, each
-  required to stay below the next). The chart shows the 0.2.0 defaults —
+  required to stay below the next). The chart shows the current defaults —
   60% / 65% / 75%.
 - **Dashed diagonal lines** are the dew-point demand thresholds (12°C /
   15°C / 17°C). A warm room reaches these at a *lower* RH% than a cool room
   does — that's why they slope: the same 65% RH means a much wetter air mass
-  at 24°C than at 16°C. These are code defaults in ZEAL-Dry 0.2.0 and are
+  at 24°C than at 16°C. These are code defaults and are
   **not currently adjustable** from Setup.
 - **The dotted purple band** is the condensation-risk indicator: room
   temperature minus dew point at or below the **dew-point safety margin**
-  (Setup → Configure, default 3°C, adjustable 0.5–10°C). It flags air close
+  (Setup, default 3°C, adjustable 0.5–10°C). It flags air close
   to saturation regardless of the RH/dew-point demand thresholds above — see
   [Condensation indicator](#condensation-indicator) below.
 - **The dot** marks the built-in Test-mode starting point (18°C / 55% RH) as
@@ -29,7 +29,7 @@ once:
 
 ### Risk scale and Drying response
 
-ZEAL-Dry 0.3.5 separates the condition it measures from the owner's preferred
+ZEAL-Dry separates the condition it measures from the owner's preferred
 cost/protection trade-off. Dew-point spread is room temperature minus dew
 point:
 
