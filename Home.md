@@ -8,7 +8,7 @@
 
 ZEAL-Dry is a standalone Home Assistant integration that monitors room temperature and humidity, calculates dew point and can request Dry mode from a compatible air conditioner.
 
-> **Current status: 0.2.0 controlled prototype.** Monitoring and the built-in dummy ACU are available for testing. Live climate control needs a supervised check on your own equipment before unattended use.
+> **Current status: 0.3.5 controlled prototype.** Monitoring, the built-in dummy ACU, live climate control and configurable Drying responses are available. Live equipment still needs a supervised check before unattended use.
 
 ## User guides
 

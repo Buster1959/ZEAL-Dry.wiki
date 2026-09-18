@@ -27,23 +27,32 @@ once:
 - **The dot** marks the built-in Test-mode starting point (18°C / 55% RH) as
   a concrete example of a "normal" reading.
 
-### Choosing your risk tolerance
+### Risk scale and Drying response
 
-Everything left of/below a line is where ZEAL-Dry currently sits quiet.
-To **accept more risk** (fewer drying cycles, more energy saved, less
-margin before intervention):
+ZEAL-Dry 0.3.5 separates the condition it measures from the owner's preferred
+cost/protection trade-off. Dew-point spread is room temperature minus dew
+point:
 
-- Raise **Maximum RH** and/or **Critical RH** — moves the orange/red bands
-  further up the chart.
-- Lower the **dew-point safety margin** — shrinks the purple condensation
-  band, so ZEAL-Dry only warns when air is closer to actual saturation.
+| Risk | Dew-point spread | Meaning |
+| --- | ---: | --- |
+| Normal | Above 6 °C | Air is comparatively far from saturation. |
+| Elevated | Above 4 °C to 6 °C | Moisture deserves attention. |
+| High | Above 2 °C to 4 °C | Air is close enough to saturation for Balanced control. |
+| Critical | 2 °C or less | Air is very close to saturation. |
 
-To **take less risk** (protect harder, react sooner), move both the other
-way. The fixed dew-point lines (12/15/17°C) stay put either way — they're a
-backstop that still triggers demand on genuinely wet air even if you've
-opened up the RH thresholds a long way. If you want those made adjustable
-too, ask — it isn't wired into Setup yet, unlike the RH thresholds and the
-safety margin.
+The displayed risk is the highest level indicated by RH, absolute dew point or
+dew-point spread. Choose **Setup → Drying response** to decide when ordinary
+risk can create demand:
+
+- **Early protection** acts from Elevated risk. It offers the largest margin
+  and may use the most energy.
+- **Balanced** acts from High risk and is the default.
+- **Economy** normally waits for Critical risk. It reduces normal runtime but
+  accepts a narrower margin before intervention.
+
+Critical RH and critical absolute dew point remain immediate protection
+conditions in every response. The selector does not disable sensor validation,
+minimum run/rest periods, maximum runtime or equipment-fault protection.
 
 ## Why humidity alone is not enough
 
@@ -51,14 +60,11 @@ Relative humidity changes with room temperature. ZEAL-Dry also calculates dew po
 
 ## When demand starts
 
-The current controller checks these conditions in order:
-
-1. Dew point at or above **17 °C**: critical demand.
-2. RH at or above the configured critical RH: critical demand.
-3. Dew point at or above **15 °C**: high demand.
-4. RH at or above maximum RH for the configured persistence period: high demand.
-
-Critical RH and high/critical dew point do not wait for the normal high-RH persistence timer. The current preferred dew point is **12 °C**. These dew-point demand thresholds are code defaults in 0.2.0, not the adjustable condensation safety margin.
+The controller classifies RH, absolute dew point and dew-point spread, then uses
+the highest resulting risk. The selected Drying response decides whether that
+risk permits normal demand. Critical RH and critical absolute dew point bypass
+the response preference and act immediately. The current absolute dew-point
+levels are 12 °C preferred, 15 °C high and 17 °C critical.
 
 ## When an existing run stops
 
